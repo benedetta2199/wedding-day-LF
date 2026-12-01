@@ -58,11 +58,11 @@ const events = wedding.program.events.map(event => {
 
 .moment {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 84px 1fr;
   grid-template-areas: "photo card";
   align-items: center;
-  gap: 18px;
-  padding: 18px 0;
+  gap: 16px;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -71,7 +71,7 @@ const events = wedding.program.events.map(event => {
 }
 
 .moment.flip {
-  grid-template-columns: 1fr 96px;
+  grid-template-columns: 1fr 84px;
   grid-template-areas: "card photo";
 }
 

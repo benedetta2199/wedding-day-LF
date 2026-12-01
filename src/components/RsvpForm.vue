@@ -111,7 +111,7 @@ async function submit() {
       <span>Vi chiediamo di confermare entro <strong>{{ wedding.rsvpDeadline }}</strong>.</span>
     </p>
     <p class="rsvp-intro">
-      Una sola risposta per nucleo familiare: inserisci i tuoi dati e aggiungi le persone che verranno con te.
+      Inserisci i tuoi dati.
     </p>
 
     <PersonFields :person="main" title="I tuoi dati" is-main />
@@ -125,7 +125,7 @@ async function submit() {
     />
 
     <button v-if="canAdd" type="button" class="add-guest" @click="addGuest">
-      + Aggiungi invitato
+      + Aggiungi un’altra persona inclusa nell’invito
     </button>
 
     <!-- honeypot: invisibile alle persone -->
@@ -155,10 +155,11 @@ async function submit() {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 16px;
-  padding: 12px 16px;
-  border: 1px solid rgba(107, 113, 72, .3);
-  border-radius: 16px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  font-size: .95rem;
   background: var(--verde-chiaro);
   line-height: 1.45;
 }
@@ -178,8 +179,8 @@ async function submit() {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 52px;
-  margin-top: 28px;
+  min-height: 48px;
+  margin-top: 20px;
   border: 1px dashed var(--fede-ink);
   border-radius: 999px;
   background: transparent;
@@ -203,8 +204,8 @@ async function submit() {
 
 .submit {
   width: 100%;
-  min-height: 56px;
-  margin-top: 28px;
+  min-height: 52px;
+  margin-top: 22px;
 }
 
 .submit:disabled {

@@ -48,8 +48,8 @@
   --font-title: Allura, "Cormorant Garamond", cursive; /* tutti i titoli */
   --font-body: Jost, "Futura", system-ui, sans-serif;
 
-  --gutter: 20px;
-  --header-h: 80px; /* altezza dell'header originale */
+  --gutter: 16px;
+  --header-h: 64px; /* header compatto su mobile (vedi SiteHeader) */
   --radius: 14px;
   --arch: 100vmax 100vmax 0 0; /* semicerchio perfetto su qualunque larghezza */
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -57,6 +57,10 @@
 
 @media (min-width: 600px) {
   :root { --gutter: 32px; }
+}
+
+@media (min-width: 900px) {
+  :root { --header-h: 80px; } /* altezza dell'header originale */
 }
 
 @media (min-width: 960px) {
@@ -99,8 +103,8 @@ legend {
   margin: 0;
 }
 
-/* (l'area admin ha i suoi titoli in Manrope) */
-:is(h1, h2, h3, legend):not(.admin *) {
+/* (l'area admin e il gioco hanno i loro titoli) */
+:is(h1, h2, h3, legend):not(.admin *, .game *) {
   font-family: var(--font-title);
   font-weight: 400 !important;
   font-style: normal;
@@ -206,19 +210,29 @@ button {
 
 .section-head {
   max-width: 34rem;
-  margin: 0 auto 40px;
+  margin: 0 auto 28px;
   text-align: center;
 }
 
 .section-head h1,
 .section-head h2 {
-  margin-top: 8px;
+  margin-top: 4px;
   font-size: clamp(2.25rem, 9vw, 3.5rem);
 }
 
 .section-head p {
-  margin-top: 14px;
+  margin-top: 10px;
   color: var(--oliva-soft);
+}
+
+@media (min-width: 600px) {
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .section-head p {
+    margin-top: 14px;
+  }
 }
 
 /* ---------- Pulsanti ---------- */
@@ -311,7 +325,7 @@ button {
 
 .form-grid {
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 
 @media (min-width: 600px) {
@@ -341,8 +355,8 @@ button {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 16px;
+  min-height: 48px;
+  padding: 11px 16px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: #fff;
@@ -352,7 +366,7 @@ button {
 }
 
 .field textarea {
-  min-height: 104px;
+  min-height: 88px;
   resize: vertical;
 }
 
@@ -389,7 +403,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
+  min-height: 52px;
   padding: 0 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
@@ -418,7 +432,7 @@ button {
 /* ---------- Pagina RSVP ---------- */
 
 .rsvp {
-  padding: 28px 0 72px;
+  padding: 16px 0 40px;
 }
 
 .invite {
@@ -454,32 +468,54 @@ button {
   display: none;
 }
 
+/* Mobile: dedica leggera, senza riquadro, sopra la scheda */
 .invite-side {
-  padding: 14px 18px;
-  border-radius: 22px;
-  background: var(--verde-chiaro);
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.invite-side p {
+  font-size: 1.05rem;
+  color: var(--oliva-soft);
+}
+
+.invite-side .invite-monogram {
+  width: 52px;
 }
 
 .invite-form {
-  padding: 28px 20px 32px;
-  border-radius: 22px;
+  padding: 24px 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
   background: var(--carta);
-  box-shadow: 0 1px 0 var(--line), 0 20px 50px -30px rgba(46, 50, 34, .35);
+  box-shadow: 0 20px 44px -34px rgba(46, 50, 34, .4);
 }
 
 .rsvp-form h2 {
-  margin-top: 6px;
+  margin-top: 2px;
   font-size: clamp(2rem, 8vw, 2.75rem);
 }
 
 .rsvp-intro {
-  margin: 12px 0 28px;
+  margin: 12px 0 20px;
+  font-size: .975rem;
   color: var(--oliva-soft);
 }
 
 @media (min-width: 600px) {
   .rsvp {
     padding: 48px 0 96px;
+  }
+
+  .invite-side {
+    padding: 14px 18px;
+    border-radius: 22px;
+    background: var(--verde-chiaro);
+  }
+
+  .invite-side .invite-monogram {
+    width: 72px;
   }
 
   .invite-form {
@@ -506,7 +542,7 @@ button {
     text-align: center;
   }
 
-  .invite-monogram {
+  .invite-side .invite-monogram {
     width: 160px;
   }
 

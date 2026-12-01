@@ -1,15 +1,27 @@
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
 import { wedding } from '@/config/wedding'
+import { useGameFlag } from '@/composables/useGameFlag'
 
-const links = [
+const { gameEnabled } = useGameFlag()
+
+// "Game" compare solo dopo che la pagina /game è stata visitata almeno una volta.
+const links = computed(() => [
   { to: '/', label: 'Home' },
   { to: '/programma', label: 'Programma' },
-  { to: '/foto', label: 'Foto' }
-]
+  { to: '/foto', label: 'Foto' },
+  { to: '/#regalo', label: 'Regalo' },
+  ...(gameEnabled.value ? [{ to: '/game', label: 'Game' }] : [])
+])
 
 const route = useRoute()
+
+// Il router considera "/" e "/#regalo" la stessa pagina: la voce attiva va calcolata a mano.
+function isCurrent(to) {
+  const [path, hash = ''] = to.split('#')
+  return route.path === path && route.hash === (hash && `#${hash}`)
+}
 const compact = ref(false)
 const open = ref(false)
 
@@ -27,10 +39,19 @@ onBeforeUnmount(() => {
 
 watch(() => route.fullPath, () => (open.value = false))
 
-// Il router ignora i click verso l'URL corrente: in quel caso torniamo in cima a mano.
-function follow(path) {
+// Il router ignora i click verso l'URL corrente: in quel caso scorriamo a mano
+// (in cima, oppure alla sezione indicata dall'ancora).
+function follow(to) {
   open.value = false
-  if (route.path === path) window.scrollTo({ top: 0, behavior: 'smooth' })
+  const [path, hash] = to.split('#')
+  if (hash) {
+    if (route.fullPath === to) {
+      const el = document.getElementById(hash)
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' })
+    }
+  } else if (route.path === path) {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 </script>
 
@@ -49,6 +70,10 @@ function follow(path) {
           :key="link.to"
           :to="link.to"
           class="link"
+          :class="{ current: isCurrent(link.to) }"
+          :aria-current="isCurrent(link.to) ? 'page' : undefined"
+          active-class=""
+          exact-active-class=""
           @click="follow(link.to)"
         >{{ link.label }}</RouterLink>
         <RouterLink class="cta" to="/rsvp" @click="follow('/rsvp')">Conferma la tua presenza</RouterLink>
@@ -74,6 +99,10 @@ function follow(path) {
         :key="link.to"
         :to="link.to"
         class="sheet-link"
+        :class="{ current: isCurrent(link.to) }"
+        :aria-current="isCurrent(link.to) ? 'page' : undefined"
+        active-class=""
+        exact-active-class=""
         @click="follow(link.to)"
       >{{ link.label }}</RouterLink>
       <RouterLink class="sheet-cta" to="/rsvp" @click="follow('/rsvp')">Conferma la tua presenza</RouterLink>
@@ -206,7 +235,7 @@ function follow(path) {
 }
 
 /* voce attiva: puntino verde */
-.sheet-link.router-link-exact-active::after {
+.sheet-link.current::after {
   content: "";
   width: 4px;
   height: 4px;
@@ -324,7 +353,7 @@ function follow(path) {
   }
 
   /* voce attiva: puntino verde sotto */
-  .link.router-link-exact-active::before {
+  .link.current::before {
     content: "";
     position: absolute;
     left: 50%;

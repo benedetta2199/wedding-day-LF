@@ -1,10 +1,15 @@
 <script setup>
+import { computed } from 'vue'
 import AppIcon from './AppIcon.vue'
+import { useClipboard } from '@/composables/useClipboard'
 
-// Scheda di un luogo nella pagina Programma: solo testo, le foto stanno nella timeline.
-defineProps({
+// Scheda di un luogo nella pagina Programma: nome, indirizzo e mappa (le foto stanno nella timeline).
+const props = defineProps({
   place: { type: Object, required: true }
 })
+
+const { copied, copy } = useClipboard()
+const fullAddress = computed(() => (props.place.address || []).join(', '))
 </script>
 
 <template>
@@ -14,34 +19,43 @@ defineProps({
       <p v-if="place.text" class="place-text">{{ place.text }}</p>
     </div>
 
-    <dl class="facts">
-      <div v-for="[label, value] in place.facts" :key="label" class="fact">
-        <dt>{{ label }}</dt>
-        <dd>{{ value }}</dd>
-      </div>
-    </dl>
+    <div class="where">
+      <span class="where-icon" aria-hidden="true"><AppIcon name="pin" :size="22" /></span>
 
-    <a class="btn primary place-map" target="_blank" rel="noopener noreferrer" :href="place.map">
-      <AppIcon name="pin" :size="18" />Apri la mappa
-    </a>
+      <div class="where-text">
+        <span class="where-label">Indirizzo</span>
+        <address v-if="place.address?.length">
+          <span class="where-street">{{ place.address[0] }}</span>
+          <span v-if="place.address[1]" class="where-city">{{ place.address[1] }}</span>
+        </address>
+      </div>
+
+      <div class="where-actions">
+        <a class="btn primary where-map" target="_blank" rel="noopener noreferrer" :href="place.map">
+          Apri la mappa<AppIcon name="external" :size="16" />
+        </a>
+        <button v-if="fullAddress" type="button" class="where-copy" @click="copy(fullAddress)">
+          <AppIcon :name="copied ? 'check' : 'copy'" :size="15" />
+          <span aria-live="polite">{{ copied ? 'Indirizzo copiato' : 'Copia indirizzo' }}</span>
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-/* Mobile: nome e testo centrati, dati a tessere, mappa a tutta larghezza */
+/* Mobile: nome centrato, poi un riquadro con indirizzo e pulsanti uno sotto l'altro */
 .place {
   display: grid;
-  grid-template-areas: "intro" "facts" "map";
-  gap: 24px;
+  gap: 22px;
 }
 
 .place-intro {
-  grid-area: intro;
   text-align: center;
 }
 
 .place-intro h3 {
-  font-size: clamp(2.5rem, 11vw, 3.5rem);
+  font-size: clamp(2.25rem, 10vw, 3.5rem);
   line-height: 1.05;
 }
 
@@ -51,82 +65,155 @@ defineProps({
   color: var(--oliva-soft);
 }
 
-.facts {
-  grid-area: facts;
+/* ---------- Indirizzo + mappa ---------- */
+.where {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 0;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 18px 14px;
+  border: 1px solid rgba(107, 113, 72, .18);
+  border-radius: 22px;
+  background: rgba(200, 205, 170, .28);
+  text-align: center;
 }
 
-.fact {
+.where-icon {
   display: grid;
-  align-content: start;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--carta);
+  box-shadow: 0 0 0 1px rgba(107, 113, 72, .22);
+  color: var(--fede-ink);
+}
+
+.where-text {
+  display: grid;
   gap: 4px;
-  padding: 14px 14px 16px;
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgba(200, 205, 170, .5), rgba(235, 201, 160, .22));
 }
 
-.fact dt {
+.where-label {
   font-size: .6875rem;
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--erba);
 }
 
-.fact dd {
-  margin: 0;
-  font-size: .9375rem;
-  line-height: 1.4;
+.where-text address {
+  display: grid;
+  gap: 2px;
+  font-style: normal;
+}
+
+.where-street {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.25;
   color: var(--oliva);
 }
 
-.place-map {
-  grid-area: map;
-  align-self: start;
+.where-city {
+  font-size: .9375rem;
+  color: var(--oliva-soft);
+}
+
+.where-actions {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.where-map {
   width: 100%;
 }
 
+.where-map svg {
+  opacity: .8;
+}
+
+/* Pulsante secondario: solo testo, discreto */
+.where-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--erba);
+  text-decoration: underline;
+  text-decoration-color: var(--fede);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.where-copy svg {
+  flex-shrink: 0;
+}
+
+.where-copy:hover {
+  color: var(--oliva);
+}
+
 @media (min-width: 600px) {
-  .facts {
-    gap: 12px;
+  .where {
+    padding: 28px 28px 16px;
   }
 
-  .fact {
-    padding: 16px 18px 18px;
+  .where-street {
+    font-size: 1.5rem;
   }
 
-  .place-map {
-    justify-self: center;
+  .where-map {
     width: auto;
+    min-width: 240px;
   }
 }
 
-/* Desktop: a sinistra nome, testo e mappa; a destra le tessere dei dati */
+/* Desktop: riquadro in orizzontale, icona · indirizzo · pulsanti */
 @media (min-width: 960px) {
   .place {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "intro facts" "map facts";
-    grid-template-rows: auto 1fr;
-    gap: 24px 56px;
+    gap: 28px;
   }
 
-  .place-intro {
+  .where {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    justify-items: start;
+    gap: 22px;
+    max-width: 760px;
+    padding: 24px 28px;
     text-align: left;
   }
 
-  .place-text {
-    margin-left: 0;
+  .where-icon {
+    width: 56px;
+    height: 56px;
   }
 
-  .place-map {
-    justify-self: start;
+  .where-actions {
+    justify-items: center;
+    width: auto;
+    margin: 0;
   }
 
-  .facts {
-    align-self: center;
+  .where-map {
+    min-width: 0;
+  }
+
+  .where-copy {
+    min-height: 36px;
+    margin-bottom: -8px;
   }
 }
 </style>

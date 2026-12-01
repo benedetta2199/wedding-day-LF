@@ -424,6 +424,8 @@ onBeforeUnmount(() => {
   background: rgba(251, 248, 241, .96);
   box-shadow: 0 28px 70px -36px rgba(46, 50, 34, .4);
   text-align: center;
+  /* i cerchi negli angoli escono dalla scheda: senza clip allargano la pagina su mobile */
+  overflow-x: clip;
 }
 
 /* il contenuto sta sopra i cerchi decorativi (il sigillo resta posizionato a parte) */

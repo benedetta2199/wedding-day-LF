@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import { wedding } from '@/config/wedding'
+import { enableGame } from '@/composables/useGameFlag'
 
 const routes = [
   {
@@ -35,6 +36,20 @@ const routes = [
       title: `Foto — ${wedding.names}`,
       description: `Le foto del matrimonio di ${wedding.couple.join(' e ')}: guardale e carica le tue.`
     }
+  },
+  {
+    path: '/game',
+    name: 'game',
+    component: () => import('@/views/GameView.vue'),
+    meta: { title: `Game — ${wedding.names}`, noFooter: true },
+    // Il primo accesso diretto sblocca la voce "Game" nel menu.
+    beforeEnter: () => enableGame()
+  },
+  {
+    path: '/game/admin',
+    name: 'game-admin',
+    component: () => import('@/views/GameAdminView.vue'),
+    meta: { title: `Gioco · Area sposi — ${wedding.names}`, bare: true, noindex: true }
   },
   {
     path: '/grazie',

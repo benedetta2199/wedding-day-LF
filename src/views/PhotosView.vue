@@ -5,6 +5,7 @@ import ShareCard from '@/components/photos/ShareCard.vue'
 import PhotoGallery from '@/components/photos/PhotoGallery.vue'
 import { wedding } from '@/config/wedding'
 import { fetchGallery } from '@/lib/rsvpApi'
+import { driveThumbUrl } from '@/lib/driveUrls'
 
 const { perPage } = wedding.photos
 
@@ -58,7 +59,7 @@ const addMessage = message => (messages.value = [message, ...messages.value])
 const archPhoto = computed(() => {
   const latest = photos.value.find(p => !p.v)
   return latest
-    ? { src: `https://drive.google.com/thumbnail?id=${latest.id}&sz=w800`, alt: 'L’ultima foto condivisa dagli ospiti', remote: true }
+    ? { src: driveThumbUrl(latest.id, 800), alt: 'L’ultima foto condivisa dagli ospiti', remote: true }
     : { src: wedding.hero.photo, alt: wedding.hero.photoAlt, remote: false }
 })
 

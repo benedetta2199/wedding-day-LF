@@ -19,8 +19,23 @@ export default defineConfig(({ command, mode }) => {
     }
   }
 
+  // Ambiente di prova (npm run dev:test): /mock-google/* va al finto Google locale.
+  // Passare da Vite (stessa origine) fa funzionare tutto anche dal telefono in rete locale.
+  const mockPort = process.env.MOCK_GOOGLE_PORT
+  const server = mockPort
+    ? {
+        proxy: {
+          '/mock-google': {
+            target: `http://localhost:${mockPort}`,
+            rewrite: p => p.replace(/^\/mock-google/, '')
+          }
+        }
+      }
+    : undefined
+
   return {
     plugins: [vue()],
+    server,
     build: {
       // heic-to (libheif in WebAssembly) è un file a parte, scaricato solo per l'anteprima delle foto HEIC
       // su browser che non le supportano: l'avviso sulla dimensione non serve.

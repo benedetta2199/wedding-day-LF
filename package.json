@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:test": "node test-env/dev.mjs",
+    "dev:test:reset": "node test-env/dev.mjs --reset",
+    "test:backend": "node test-env/backend.test.cjs"
   },
   "dependencies": {
     "browser-image-compression": "^2.0.2",
     "exifreader": "^4.54.0",
     "heic-to": "^1.6.7",
+    "qrcode": "^1.5.4",
     "vue": "^3.5.46",
     "vue-router": "^5.5.1"
   },

@@ -95,7 +95,7 @@ const headings = {
 }
 
 .program-intro {
-  padding: 40px 0 8px;
+  padding: 28px 0 0;
 }
 
 .program-date {
@@ -108,12 +108,12 @@ const headings = {
 }
 
 .program-timeline {
-  padding: 16px 0 72px;
+  padding: 0 0 44px;
 }
 
 /* ---------- Sezioni dei luoghi ---------- */
 .program-place {
-  padding: 72px 0 56px;
+  padding: 48px 0 32px;
 }
 
 .program-place:nth-of-type(odd) {
@@ -125,9 +125,9 @@ const headings = {
   position: relative;
   max-width: 960px;
   margin: 0 auto;
-  padding: 52px 20px 28px;
-  border: 1px solid rgba(107, 113, 72, .28);
-  border-radius: 32px;
+  padding: 40px 18px 22px;
+  border: 1px solid rgba(107, 113, 72, .22);
+  border-radius: 26px;
   background: var(--carta);
   box-shadow: 0 28px 60px -40px rgba(46, 50, 34, .45);
 }
@@ -139,9 +139,9 @@ const headings = {
   left: 50%;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 5px solid var(--carta);
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--carta);
   border-radius: 50%;
   background: var(--erba);
   color: var(--carta);
@@ -151,13 +151,13 @@ const headings = {
 
 .place-badge {
   display: table;
-  margin: 0 auto 22px;
-  padding: 6px 16px;
+  margin: 0 auto 14px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: var(--verde-chiaro);
-  font-size: .8125rem;
+  font-size: .72rem;
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--erba);
 }
@@ -168,17 +168,17 @@ const headings = {
 
 /* Parcheggi / Come arrivare: in fondo alla scheda, separati */
 .place-extra {
-  margin-top: 32px;
-  padding-top: 26px;
-  border-top: 1px dashed rgba(107, 113, 72, .4);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
 .extra-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
-  font-size: 1.875rem;
+  margin-bottom: 4px;
+  font-size: 1.625rem;
 }
 
 .extra-head svg {
@@ -202,8 +202,8 @@ const headings = {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 16px;
-  padding: 14px 0;
+  gap: 12px;
+  padding: 12px 0;
 }
 
 .parking-item + .parking-item {
@@ -222,6 +222,9 @@ const headings = {
 
 .parking-item .chip-link {
   justify-self: end;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: .875rem;
 }
 
 /* Info utili */
@@ -272,7 +275,7 @@ const headings = {
 /* Chiusura */
 /* Chiusura su banda verde ulivo */
 .program-cta {
-  padding: 64px 0 80px;
+  padding: 44px 0 52px;
   background: var(--oliva);
   color: var(--carta);
   text-align: center;
@@ -290,7 +293,7 @@ const headings = {
 }
 
 .program-cta h2 {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   font-size: clamp(2.25rem, 9vw, 3.5rem);
 }
 
@@ -298,6 +301,32 @@ const headings = {
   .practical-list {
     grid-template-columns: 1fr 1fr;
     column-gap: 48px;
+  }
+}
+
+@media (min-width: 600px) {
+  .program-place {
+    padding: 72px 0 56px;
+  }
+
+  .place-sheet {
+    padding: 52px 28px 28px;
+    border-radius: 32px;
+  }
+
+  .place-seal {
+    width: 64px;
+    height: 64px;
+    border-width: 5px;
+  }
+
+  .place-extra {
+    margin-top: 32px;
+    padding-top: 26px;
+  }
+
+  .program-cta {
+    padding: 64px 0 80px;
   }
 }
 

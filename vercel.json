@@ -11,7 +11,7 @@
   ],
   "headers": [
     {
-      "source": "/admin",
+      "source": "/(admin|game/admin)",
       "headers": [
         {
           "key": "X-Robots-Tag",

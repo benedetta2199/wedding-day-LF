@@ -16,16 +16,13 @@ const { copied, copy } = useClipboard()
       <div v-reveal class="gift-card">        
         <!--<h2>Un pensiero per noi.</h2>-->
         <p class="gift-message">
-          Il regalo più bello per noi sarà la vostra presenza. 
-          nel caso vogliate potete contribuire alla realizzazione dei nostri sogni e progetti.
-          
-          <strong>Grazie di cuore.</strong>
+          Il regalo più bello per noi è la vostra presenza.
+          Nel caso vogliate contribuire alla realizzazione dei nostri sogni e progetti:
         </p>
-        
+
         <div class="gift-divider" aria-hidden="true"><span>♡</span></div>
 
         <div v-if="gift.iban" class="bank">
-          <p class="gift-note">Per chi preferisse lasciarci un pensiero con un bonifico</p>
           <span class="bank-label">Intestatario</span>
           <div class="bank-holder">{{ gift.holder }}</div>
           <span class="bank-label">IBAN</span>
@@ -34,6 +31,8 @@ const { copied, copy } = useClipboard()
             <button class="copy" type="button" @click="copy(gift.iban)">{{ copied ? 'Copiato' : 'Copia' }}</button>
           </div>
         </div>
+
+        <p class="gift-note gift-thanks">Grazie di cuore.</p>
       </div>
     </div>
     <div class="toast" :class="{ show: copied }" role="status">IBAN copiato</div>

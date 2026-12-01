@@ -57,12 +57,8 @@ export const wedding = {
       stripName: 'Santuario del SS. Crocifisso · Longiano',
       title: ['Santuario del', 'SS. Crocifisso'],
       text: '',
-      facts: [
-        ['Quando', '24 aprile 2027 · ore 11:00'],
-        ['Dove', 'Via Decio Raggi 2, 47020 Longiano (FC)'],
-        ['Ritrovo', 'Dalle ore 10:45'],
-        ['Durata', 'Circa un’ora']
-      ],
+      // Indirizzo su due righe: via, poi CAP e comune
+      address: ['Via Decio Raggi 2', '47020 Longiano (FC)'],
       map: 'https://maps.app.goo.gl/X3K7FC6kb2vHWnWJ7',
       reverse: false,
       gallery: [
@@ -94,12 +90,7 @@ export const wedding = {
       stripName: 'Agriturismo 4 Colli · Sorrivoli',
       title: ['Agriturismo', '4 Colli'],
       text: '',
-      facts: [
-        ['Quando', 'Dalle ore 13:00'],
-        ['Dove', 'Via Provinciale Monteleone 6851, 47020 Sorrivoli (FC)'],
-        ['Aperitivo', 'In giardino all’arrivo degli ospiti'],
-        ['Servizi', 'Parcheggio interno']
-      ],
+      address: ['Via Provinciale Monteleone 6851', '47020 Sorrivoli (FC)'],
       map: 'https://maps.app.goo.gl/ByXE6r4MnURM1kR96',
       reverse: true,
       gallery: [
@@ -123,9 +114,9 @@ export const wedding = {
         id: 'cerimonia',
         time: '11:00',
         icon: 'church',
-        title: 'Cerimonia religiosa',
+        title: 'Cerimonia',
         placeId: 'cerimonia',
-        place: 'Santuario del SS. Crocifisso',
+        place: 'Santuario del SS. Crocifisso, Longiano',
         address: 'Via Decio Raggi 2 · Longiano (FC)',
         note: 'Ritrovo dalle ore 10:45',
       },
@@ -135,7 +126,7 @@ export const wedding = {
         icon: 'wine',
         title: 'Ricevimento',
         placeId: 'ricevimento',
-        place: 'Agriturismo 4 Colli',
+        place: 'Agriturismo 4 Colli, Sorrivoli',
         address: 'Via Provinciale Monteleone 6851 · Sorrivoli (FC)',
         note: 'A 15 minuti in auto dal santuario',
       }

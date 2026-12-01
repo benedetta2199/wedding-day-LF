@@ -5,6 +5,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
 import { wedding } from '@/config/wedding'
 import { packBento, shapeOf } from '@/lib/bento'
+import { driveLink, driveThumbUrl } from '@/lib/driveUrls'
 
 const props = defineProps({
   photos: { type: Array, required: true }, // le foto già scaricate (a pagine)
@@ -20,8 +21,8 @@ const emit = defineEmits(['reload', 'more'])
 const { perPage } = wedding.photos
 
 // Anteprime servite da Drive (la cartella deve essere visibile a chi ha il link)
-const thumb = (id, width) => `https://drive.google.com/thumbnail?id=${id}&sz=w${width}`
-const driveLink = id => `https://drive.google.com/file/d/${id}/view`
+const thumb = (id, width) => driveThumbUrl(id, width)
+
 
 // ---------- Forme ----------
 // Foto: orizzontale → wide (2×1) · verticale → tall (1×2) · quadrata → n (1×1), ogni tanto big (2×2).

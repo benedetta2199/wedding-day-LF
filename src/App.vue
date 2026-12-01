@@ -9,5 +9,5 @@ const route = useRoute()
 <template>
   <SiteHeader v-if="!route.meta.bare" />
   <RouterView />
-  <SiteFooter v-if="!route.meta.bare" />
+  <SiteFooter v-if="!route.meta.bare && !route.meta.noFooter" />
 </template>

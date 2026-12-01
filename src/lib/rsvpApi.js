@@ -49,7 +49,7 @@ export async function uploadPhoto(file, ospite, pensiero = '', scattata = null) 
   return { id: result.id, message: result.message || null }
 }
 
-function toBase64(file) {
+export function toBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
